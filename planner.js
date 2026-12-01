@@ -34,12 +34,13 @@ function install(){
  const bar=document.querySelector('.tabbar-inner');
  if(bar&&!bar.querySelector('.plan-tab')){
    const b=document.createElement('button');b.className='tab plan-tab';b.innerHTML='<span aria-hidden="true" style="font-size:25px">▤</span>План';
-   b.onclick=()=>{location.hash='plan'};bar.append(b);
+   b.onclick=()=>{location.hash='plan'};bar.append(b);if(location.hash==='#plan'&&page.hidden)enter();
  }
 }
 new MutationObserver(install).observe(document.getElementById('root'),{childList:true,subtree:true});install();
 async function enter(){
  if(location.hash!=='#plan'){if(!page.hidden)location.reload();return}
+ if(!document.querySelector('.tabbar-inner'))return;
  document.getElementById('root').hidden=true;page.hidden=false;
  try{database ||= await request(indexedDB.open('uchet'));await render()}catch(e){page.textContent=e.message;page.append(backLink())}
 }
